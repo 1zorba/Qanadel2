@@ -1,0 +1,383 @@
+.floor-plan-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.floor-plan-header {
+  padding: 20px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.floor-plan-header span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #d4b466;
+}
+
+.floor-plan-header h3 {
+  color: white;
+  font-size: 15px;
+  margin-top: 3px;
+}
+
+.plan-size {
+  color: rgba(255,255,255,0.55);
+  font-size: 11px;
+}
+
+.floor-plan-area {
+  flex: 1;
+  min-height: 480px;
+  overflow: auto;
+  padding: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 30px 30px;
+}
+
+/* المخطط نفسه */
+
+.floor-plan {
+  position: relative;
+  background: #eee9dc;
+  box-shadow:
+    0 25px 50px rgba(0,0,0,0.25);
+  flex-shrink: 0;
+}
+
+/* الغرف */
+
+.room {
+  position: absolute;
+
+  border-right: 3px solid #294f3d;
+  border-bottom: 3px solid #294f3d;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: 0.25s;
+}
+
+.room:hover {
+  background: rgba(212,180,102,0.22);
+  z-index: 5;
+}
+
+.room-content {
+  text-align: center;
+  color: #294f3d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.room-icon {
+  font-size: 17px;
+}
+
+.room strong {
+  font-size: 10px;
+}
+
+.room small {
+  font-size: 8px;
+  color: #778078;
+}
+
+/* أنواع الغرف */
+
+.room.bedroom {
+  background: rgba(255,255,255,0.5);
+}
+
+.room.bathroom {
+  background: rgba(202,220,213,0.65);
+}
+
+.room.kitchen {
+  background: rgba(232,220,187,0.55);
+}
+
+.room.majlis {
+  background: rgba(222,211,185,0.55);
+}
+
+.room.living {
+  background: rgba(239,234,216,0.8);
+}
+
+/* حدود خارجية */
+
+.plan-border {
+  position: absolute;
+  inset: 0;
+
+  border: 5px solid #183e2d;
+
+  pointer-events: none;
+}
+
+/* معلومات أسفل المخطط */
+
+.plan-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.plan-footer div {
+  padding: 15px;
+  text-align: center;
+
+  border-left: 1px solid rgba(255,255,255,0.08);
+}
+
+.plan-footer div:last-child {
+  border-left: none;
+}
+
+.plan-footer span {
+  display: block;
+  color: rgba(255,255,255,0.4);
+  font-size: 9px;
+  margin-bottom: 4px;
+}
+
+.plan-footer strong {
+  color: white;
+  font-size: 13px;
+}
+
+/* =========================================
+   REAL FLOOR PLAN
+========================================= */
+
+.floor-plan {
+  overflow: visible;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #eee9dc 0px,
+      #eee9dc 44px,
+      #e5dfd0 45px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 44px,
+      #e5dfd0 45px
+    );
+
+  border: none;
+}
+
+
+/* الغرف */
+
+.room {
+  box-sizing: border-box;
+
+  border-right: 3px solid #183e2d;
+  border-bottom: 3px solid #183e2d;
+
+  position: absolute;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+
+  z-index: 2;
+}
+
+.room:first-child {
+  border-top: 3px solid #183e2d;
+  border-left: 3px solid #183e2d;
+}
+
+
+.room:hover {
+  transform: scale(1.015);
+  z-index: 10;
+}
+
+
+/* أنواع الغرف */
+
+.room.bedroom {
+  background: rgba(255,255,255,0.75);
+}
+
+.room.bathroom {
+  background: rgba(193,218,209,0.75);
+}
+
+.room.kitchen {
+  background: rgba(232,218,177,0.75);
+}
+
+.room.majlis {
+  background: rgba(222,207,177,0.75);
+}
+
+.room.living {
+  background: rgba(239,233,213,0.9);
+}
+
+
+/* محتوى الغرفة */
+
+.room-content {
+  pointer-events: none;
+}
+
+.room-icon {
+  font-size: 18px;
+}
+
+.room strong {
+  font-size: 10px;
+  color: #183e2d;
+}
+
+.room small {
+  font-size: 8px;
+  color: #737b75;
+}
+
+
+/* حدود الأرض */
+
+.plan-border {
+  position: absolute;
+  inset: 0;
+
+  border: 5px solid #183e2d;
+
+  pointer-events: none;
+
+  z-index: 20;
+}
+
+
+/* الشمال */
+
+.north {
+  position: absolute;
+
+  top: -35px;
+  right: 5px;
+
+  color: #183e2d;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  z-index: 30;
+}
+
+.north span {
+  font-size: 18px;
+  line-height: 12px;
+}
+
+
+/* الأبعاد */
+
+.dimension {
+  position: absolute;
+
+  color: #183e2d;
+
+  font-size: 9px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  z-index: 30;
+}
+
+
+/* عرض الأرض */
+
+.dimension-width {
+  top: -27px;
+  left: 0;
+
+  width: 100%;
+}
+
+.dimension-width span {
+  height: 1px;
+  width: 25px;
+  background: #183e2d;
+}
+
+
+/* طول الأرض */
+
+.dimension-height {
+  right: -42px;
+  top: 0;
+
+  height: 100%;
+
+  writing-mode: vertical-rl;
+}
+
+.dimension-height span {
+  height: 25px;
+  width: 1px;
+  background: #183e2d;
+}
+
+
+/* تحذير */
+
+.plan-warning {
+  margin: 0 20px 12px;
+
+  padding: 10px 15px;
+
+  border-radius: 10px;
+
+  background: rgba(211, 180, 102, 0.12);
+
+  color: #d3b466;
+
+  font-size: 10px;
+
+  text-align: center;
+}

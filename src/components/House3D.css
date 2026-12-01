@@ -1,0 +1,397 @@
+.house-3d {
+  width: 100%;
+  min-height: 680px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 28px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #f7f8f6,
+      #e6e9e5
+    );
+
+  border: 1px solid
+    rgba(0, 0, 0, 0.08);
+
+  box-shadow:
+    0 25px 70px
+    rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.house-3d-toolbar {
+  position: absolute;
+
+  top: 18px;
+  left: 18px;
+  right: 18px;
+
+  z-index: 20;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 13px 15px;
+
+  border-radius: 17px;
+
+  background:
+    rgba(255, 255, 255, 0.82);
+
+  backdrop-filter:
+    blur(18px);
+
+  -webkit-backdrop-filter:
+    blur(18px);
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.7);
+
+  box-shadow:
+    0 10px 35px
+    rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.three-d-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+.three-d-title span {
+  color: #4c554e;
+
+  font-size: 14px;
+
+  font-weight: 700;
+}
+
+.three-d-title strong {
+  color: #b18a43;
+
+  font-size: 19px;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.three-d-actions {
+  display: flex;
+
+  gap: 7px;
+}
+
+.three-d-actions button {
+  border: 0;
+
+  padding: 9px 15px;
+
+  border-radius: 11px;
+
+  background:
+    rgba(0, 0, 0, 0.045);
+
+  color: #555;
+
+  cursor: pointer;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  transition:
+    0.2s ease;
+}
+
+.three-d-actions button:hover {
+  transform:
+    translateY(-1px);
+
+  background:
+    rgba(0, 0, 0, 0.08);
+}
+
+.three-d-actions button.active {
+  background: #173f32;
+
+  color: white;
+
+  box-shadow:
+    0 5px 15px
+    rgba(23, 63, 50, 0.22);
+}
+
+
+/* =========================================================
+   FLOOR SELECTOR
+========================================================= */
+
+.three-d-floors {
+  position: absolute;
+
+  top: 82px;
+  right: 18px;
+
+  z-index: 20;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 6px;
+
+  padding: 7px;
+
+  border-radius: 14px;
+
+  background:
+    rgba(255, 255, 255, 0.82);
+
+  backdrop-filter:
+    blur(15px);
+
+  -webkit-backdrop-filter:
+    blur(15px);
+
+  box-shadow:
+    0 10px 30px
+    rgba(0, 0, 0, 0.08);
+}
+
+.three-d-floors button {
+  border: 0;
+
+  padding: 8px 13px;
+
+  border-radius: 9px;
+
+  background:
+    rgba(0, 0, 0, 0.04);
+
+  color: #555;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    0.2s ease;
+}
+
+.three-d-floors button:hover {
+  background:
+    rgba(0, 0, 0, 0.08);
+}
+
+.three-d-floors button.active {
+  background: #b18a43;
+
+  color: white;
+}
+
+
+/* =========================================================
+   CANVAS
+========================================================= */
+
+.house-3d-canvas {
+  width: 100%;
+
+  height: 680px;
+
+  cursor:
+    grab;
+}
+
+.house-3d-canvas:active {
+  cursor:
+    grabbing;
+}
+
+.house-3d-canvas canvas {
+  display: block;
+
+  width: 100% !important;
+
+  height: 100% !important;
+}
+
+
+/* =========================================================
+   INFO
+========================================================= */
+
+.house-3d-info {
+  position: absolute;
+
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+
+  z-index: 20;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 10px;
+}
+
+.house-3d-info > div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+
+  padding: 12px 15px;
+
+  border-radius: 14px;
+
+  background:
+    rgba(255, 255, 255, 0.78);
+
+  backdrop-filter:
+    blur(15px);
+
+  -webkit-backdrop-filter:
+    blur(15px);
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.65);
+
+  box-shadow:
+    0 8px 25px
+    rgba(0, 0, 0, 0.06);
+}
+
+.house-3d-info span {
+  color: #777;
+
+  font-size: 10px;
+
+  font-weight: 600;
+}
+
+.house-3d-info strong {
+  color: #173f32;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   HINT
+========================================================= */
+
+.house-3d-hint {
+  position: absolute;
+
+  left: 50%;
+
+  bottom: 105px;
+
+  transform:
+    translateX(-50%);
+
+  z-index: 20;
+
+  padding: 8px 14px;
+
+  border-radius: 20px;
+
+  background:
+    rgba(255, 255, 255, 0.72);
+
+  backdrop-filter:
+    blur(12px);
+
+  -webkit-backdrop-filter:
+    blur(12px);
+
+  color: #626862;
+
+  font-size: 10px;
+
+  white-space: nowrap;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 800px) {
+
+  .house-3d {
+    min-height: 600px;
+
+    border-radius: 20px;
+  }
+
+  .house-3d-canvas {
+    height: 600px;
+  }
+
+  .house-3d-toolbar {
+    top: 10px;
+
+    left: 10px;
+
+    right: 10px;
+  }
+
+  .three-d-actions button {
+    padding:
+      8px 10px;
+
+    font-size: 10px;
+  }
+
+  .house-3d-info {
+    left: 10px;
+
+    right: 10px;
+
+    bottom: 10px;
+
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .house-3d-hint {
+    display: none;
+  }
+}
